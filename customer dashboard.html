@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART MART | Smart Trolley Dashboard</title>
+
+<style>
+:root {
+  --bg:#f3f6fb;
+  --panel:#fff;
+  --ink:#172033;
+  --muted:#7b8497;
+  --blue:#315efb;
+  --cyan:#18b6c9;
+  --green:#18a874;
+  --line:#e8edf5;
+  --shadow:0 12px 30px rgba(25,45,90,.07);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color:var(--ink);
+}
+
+.topbar {
+  height:76px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4.5%;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  font-size:20px;
+}
+
+.logo {
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#315efb,#19bfd0);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:21px;
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.6px;
+  margin-top:2px;
+}
+
+.top-right {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.live {
+  color:var(--green);
+  font-weight:700;
+}
+
+.avatar {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#e9efff;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+main {
+  max-width:1440px;
+  margin:0 auto;
+  padding:34px 4.5% 50px;
+}
+
+.heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:25px;
+}
+
+.eyebrow {
+  color:var(--blue);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+}
+
+.heading h1 {
+  font-size:29px;
+  margin:7px 0 5px;
+}
+
+.heading p {
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.pill {
+  background:#eaf8f2;
+  color:#159767;
+  padding:9px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+  margin-bottom:20px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+.metric-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.icon {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  background:#eef2ff;
+}
+
+.metric {
+  font-size:29px;
+  font-weight:800;
+  margin:15px 0 5px;
+}
+
+.sub {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.content {
+  display:grid;
+  grid-template-columns:1.55fr .85fr;
+  gap:20px;
+}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+
+.section-head h2 {
+  font-size:17px;
+  margin:0;
+}
+
+.section-head span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ADD PRODUCTS */
+
+.add-products {
+  margin-bottom:20px;
+}
+
+.add-form {
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  align-items:end;
+}
+
+.field {
+  flex:2;
+  min-width:200px;
+}
+
+.field.quantity {
+  flex:1;
+  min-width:110px;
+}
+
+.field label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.field select,
+.field input {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:white;
+  font:inherit;
+}
+
+.message {
+  color:var(--green);
+  font-size:13px;
+  margin:12px 0 0;
+  min-height:16px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  text-align:left;
+}
+
+th {
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+  padding:11px 8px;
+  border-bottom:1px solid var(--line);
+  text-transform:uppercase;
+}
+
+td {
+  padding:14px 8px;
+  border-bottom:1px solid #f0f2f7;
+  font-size:13px;
+}
+
+.product {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:700;
+}
+
+.prod-icon {
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:#f1f5ff;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+}
+
+.location {
+  color:var(--muted);
+}
+
+.qty {
+  font-weight:700;
+}
+
+.remove {
+  border:0;
+  background:#fff0f0;
+  color:#d34d4d;
+  border-radius:8px;
+  padding:7px 10px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.totalbox {
+  background:linear-gradient(135deg,#244df0,#5378ff);
+  border-radius:16px;
+  color:#fff;
+  padding:20px;
+  margin-top:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.totalbox span {
+  font-size:13px;
+  opacity:.85;
+}
+
+.totalbox strong {
+  font-size:28px;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+
+.btn {
+  border:0;
+  border-radius:11px;
+  padding:13px 16px;
+  font-weight:800;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.primary {
+  background:var(--blue);
+  color:white;
+  flex:1;
+}
+
+.secondary {
+  background:#eef2ff;
+  color:var(--blue);
+}
+
+.side-card {
+  margin-bottom:18px;
+}
+
+.status-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+.status-ok {
+  color:var(--green);
+  font-weight:700;
+}
+
+.progress {
+  height:7px;
+  background:#edf1f7;
+  border-radius:10px;
+  margin-top:13px;
+  overflow:hidden;
+}
+
+.progress div {
+  height:100%;
+  width:68%;
+  background:linear-gradient(90deg,#315efb,#20bfd0);
+}
+
+.activity {
+  display:flex;
+  gap:11px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+
+.activity b {
+  display:block;
+  font-size:13px;
+  margin-bottom:3px;
+}
+
+.activity small {
+  color:var(--muted);
+}
+
+.bullet {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--cyan);
+  margin-top:4px;
+  flex-shrink:0;
+}
+
+.finder-input {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:11px;
+  font:inherit;
+}
+
+.finder-result {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+  min-height:16px;
+}
+
+.footer {
+  text-align:center;
+  color:#9aa3b4;
+  font-size:11px;
+  margin-top:28px;
+}
+
+@media(max-width:900px) {
+  .grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .content {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:560px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .heading {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+
+  .top-right .hide {
+    display:none;
+  }
+
+  main {
+    padding:25px 4%;
+  }
+
+  .card {
+    overflow-x:auto;
+  }
+
+  table {
+    min-width:650px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <div class="brand">
+    <div class="logo">🛒</div>
+
+    <div>
+      SMART MART
+      <small>SMART TROLLEY SYSTEM</small>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <span class="live">● LIVE SYSTEM</span>
+    <span class="hide">Trolley ID: <b>SM-Trolley 01</b></span>
+    <div class="avatar">U</div>
+  </div>
+
+</header>
+
+<main>
+
+<div class="heading">
+
+  <div>
+    <div class="eyebrow">Customer shopping interface</div>
+    <h1>Smart Trolley Dashboard</h1>
+    <p>Track your cart, discover products and view your bill in real time.</p>
+  </div>
+
+  <div class="pill">● Connected to trolley</div>
+
+</div>
+
+<!-- DASHBOARD CARDS -->
+
+<section class="grid">
+
+  <div class="card">
+    <div class="metric-top">
+      Items in cart
+      <div class="icon">🧺</div>
+    </div>
+    <div class="metric" id="itemCount">5</div>
+    <div class="sub">Products in your cart</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-top">
+      Cart total
+      <div class="icon">₹</div>
+    </div>
+    <div class="metric" id="cartTotal">₹140</div>
+    <div class="sub">Inclusive of listed product prices</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-top">
+      Products available
+      <div class="icon">📦</div>
+    </div>
+    <div class="metric">128</div>
+    <div class="sub">Across monitored store shelves</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-top">
+      Checkout status
+      <div class="icon">⚡</div>
+    </div>
+    <div class="metric" style="font-size:22px;color:#18a874">Ready</div>
+    <div class="sub">Your cart is ready for checkout</div>
+  </div>
+
+</section>
+
+<!-- ADD PRODUCTS SECTION -->
+
+<section class="card add-products">
+
+  <div class="section-head">
+    <h2>➕ Add Products</h2>
+    <span>Choose products for your cart</span>
+  </div>
+
+  <div class="add-form">
+
+    <div class="field">
+
+      <label for="productSelect">Select Product</label>
+
+      <select id="productSelect">
+        <option value="Milk">🥛 Milk - ₹30</option>
+        <option value="Bread">🍞 Bread - ₹40</option>
+        <option value="Biscuits">🍪 Biscuits - ₹20</option>
+        <option value="Juice">🧃 Juice - ₹30</option>
+        <option value="Eggs">🥚 Eggs - ₹60</option>
+        <option value="Apples">🍎 Apples - ₹80</option>
+        <option value="Chips">🍟 Chips - ₹25</option>
+        <option value="Chocolate">🍫 Chocolate - ₹50</option>
+      </select>
+
+    </div>
+
+    <div class="field quantity">
+
+      <label for="productQty">Quantity</label>
+
+      <input
+        type="number"
+        id="productQty"
+        value="1"
+        min="1"
+        step="1"
+      >
+
+    </div>
+
+    <button class="btn primary" onclick="addProduct()">
+      + Add to Cart
+    </button>
+
+  </div>
+
+  <p class="message" id="addMessage" aria-live="polite"></p>
+
+</section>
+
+<!-- CART AND OTHER SECTIONS -->
+
+<section class="content">
+
+<div class="card">
+
+  <div class="section-head">
+    <h2>🛍️ My Shopping Cart</h2>
+    <span id="cartLabel">4 products added</span>
+  </div>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Location</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody id="cartRows">
+
+      <tr data-product="Milk" data-price="30">
+        <td>
+          <div class="product">
+            <div class="prod-icon">🥛</div>
+            Milk
+          </div>
+        </td>
+        <td class="location">Dairy · A1</td>
+        <td>₹30</td>
+        <td class="qty">1</td>
+        <td class="subtotal">₹30</td>
+        <td><button class="remove" onclick="removeRow(this)">×</button></td>
+      </tr>
+
+      <tr data-product="Bread" data-price="40">
+        <td>
+          <div class="product">
+            <div class="prod-icon">🍞</div>
+            Bread
+          </div>
+        </td>
+        <td class="location">Bakery · B2</td>
+        <td>₹40</td>
+        <td class="qty">1</td>
+        <td class="subtotal">₹40</td>
+        <td><button class="remove" onclick="removeRow(this)">×</button></td>
+      </tr>
+
+      <tr data-product="Biscuits" data-price="20">
+        <td>
+          <div class="product">
+            <div class="prod-icon">🍪</div>
+            Biscuits
+          </div>
+        </td>
+        <td class="location">Snacks · C1</td>
+        <td>₹20</td>
+        <td class="qty">2</td>
+        <td class="subtotal">₹40</td>
+        <td><button class="remove" onclick="removeRow(this)">×</button></td>
+      </tr>
+
+      <tr data-product="Juice" data-price="30">
+        <td>
+          <div class="product">
+            <div class="prod-icon">🧃</div>
+            Juice
+          </div>
+        </td>
+        <td class="location">Drinks · D3</td>
+        <td>₹30</td>
+        <td class="qty">1</td>
+        <td class="subtotal">₹30</td>
+        <td><button class="remove" onclick="removeRow(this)">×</button></td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <div class="totalbox">
+
+    <div>
+      <span>Estimated bill amount</span>
+      <br>
+      <strong id="billTotal">₹140.00</strong>
+    </div>
+
+    <div style="text-align:right">
+      <span>Payment</span>
+      <br>
+      <b>At checkout</b>
+    </div>
+
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" onclick="checkout()">
+      Proceed to Checkout →
+    </button>
+
+    <button class="btn secondary" onclick="clearCart()">
+      Clear Cart
+    </button>
+  </div>
+
+</div>
+
+<div>
+
+  <!-- PRODUCT FINDER -->
+
+  <div class="card side-card">
+
+    <div class="section-head">
+      <h2>📍 Product Finder</h2>
+      <span>Store map</span>
+    </div>
+
+    <p>Find products quickly in the store.</p>
+
+    <div style="display:flex;gap:8px">
+
+      <input
+        class="finder-input"
+        id="search"
+        placeholder="Search a product..."
+      >
+
+      <button class="btn primary" onclick="findProduct()">
+        Find
+      </button>
+
+    </div>
+
+    <div class="finder-result" id="finderResult">
+      Try searching: Milk, Bread, Biscuits or Juice.
+    </div>
+
+  </div>
+
+  <!-- TROLLEY STATUS -->
+
+  <div class="card side-card">
+
+    <div class="section-head">
+      <h2>⚙️ Trolley Status</h2>
+      <span>System monitor</span>
+    </div>
+
+    <div class="status-row">
+      <span>Wi-Fi connection</span>
+      <b class="status-ok">Connected</b>
+    </div>
+
+    <div class="status-row">
+      <span>Touch display</span>
+      <b class="status-ok">Active</b>
+    </div>
+
+    <div class="status-row">
+      <span>Product scanner</span>
+      <b class="status-ok">Ready</b>
+    </div>
+
+    <div class="status-row">
+      <span>Battery level</span>
+      <b>68%</b>
+    </div>
+
+    <div class="progress">
+      <div></div>
+    </div>
+
+  </div>
+
+  <!-- RECENT ACTIVITY -->
+
+  <div class="card">
+
+    <div class="section-head">
+      <h2>🔔 Recent Activity</h2>
+      <span>Just now</span>
+    </div>
+
+    <div class="activity">
+      <i class="bullet"></i>
+      <div>
+        <b id="activityTitle">Juice added to cart</b>
+        <small id="activityDetail">Product detected · Drinks section D3</small>
+      </div>
+    </div>
+
+    <div class="activity">
+      <i class="bullet"></i>
+      <div>
+        <b>Cart total updated</b>
+        <small id="activityTotal">Current bill: ₹140.00</small>
+      </div>
+    </div>
+
+    <div class="activity">
+      <i class="bullet"></i>
+      <div>
+        <b>Trolley connected</b>
+        <small>ESP32 controller online</small>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+<div class="footer">
+  SMART MART · AI-POWERED INTELLIGENT RETAIL SYSTEM · DEMO DASHBOARD
+</div>
+
+</main>
+
+<script>
+
+// PRODUCT DETAILS
+
+const products = {
+
+  Milk: {
+    price:30,
+    location:"Dairy · A1",
+    icon:"🥛"
+  },
+
+  Bread: {
+    price:40,
+    location:"Bakery · B2",
+    icon:"🍞"
+  },
+
+  Biscuits: {
+    price:20,
+    location:"Snacks · C1",
+    icon:"🍪"
+  },
+
+  Juice: {
+    price:30,
+    location:"Drinks · D3",
+    icon:"🧃"
+  },
+
+  Eggs: {
+    price:60,
+    location:"Dairy · A2",
+    icon:"🥚"
+  },
+
+  Apples: {
+    price:80,
+    location:"Fruits · E1",
+    icon:"🍎"
+  },
+
+  Chips: {
+    price:25,
+    location:"Snacks · C2",
+    icon:"🍟"
+  },
+
+  Chocolate: {
+    price:50,
+    location:"Snacks · C3",
+    icon:"🍫"
+  }
+
+};
+
+
+// ADD PRODUCT TO CART
+
+function addProduct() {
+
+  const name = document.getElementById("productSelect").value;
+
+  const quantity = Number(
+    document.getElementById("productQty").value
+  );
+
+  if (!Number.isInteger(quantity) || quantity < 1) {
+
+    alert("Please enter a valid quantity.");
+    return;
+
+  }
+
+  const details = products[name];
+
+  const rows = [
+    ...document.querySelectorAll("#cartRows tr")
+  ];
+
+  const existing = rows.find(
+    row => row.dataset.product === name
+  );
+
+
+  // If product already exists, increase quantity
+
+  if (existing) {
+
+    const qtyCell = existing.querySelector(".qty");
+
+    qtyCell.textContent =
+      Number(qtyCell.textContent) + quantity;
+
+  }
+
+  // Otherwise add a new row
+
+  else {
+
+    const row = document.createElement("tr");
+
+    row.dataset.product = name;
+    row.dataset.price = details.price;
+
+    const productCell = document.createElement("td");
+
+    const productDiv = document.createElement("div");
+    productDiv.className = "product";
+
+    const iconDiv = document.createElement("div");
+    iconDiv.className = "prod-icon";
+    iconDiv.textContent = details.icon;
+
+    productDiv.append(
+      iconDiv,
+      document.createTextNode(name)
+    );
+
+    productCell.appendChild(productDiv);
+
+
+    const locationCell = document.createElement("td");
+    locationCell.className = "location";
+    locationCell.textContent = details.location;
+
+
+    const priceCell = document.createElement("td");
+    priceCell.textContent = "₹" + details.price;
+
+
+    const qtyCell = document.createElement("td");
+    qtyCell.className = "qty";
+    qtyCell.textContent = quantity;
+
+
+    const subtotalCell = document.createElement("td");
+    subtotalCell.className = "subtotal";
+    subtotalCell.textContent =
+      "₹" + details.price * quantity;
+
+
+    const removeCell = document.createElement("td");
+
+    const removeButton = document.createElement("button");
+
+    removeButton.className = "remove";
+    removeButton.textContent = "×";
+
+    removeButton.onclick = function() {
+      removeRow(removeButton);
+    };
+
+    removeCell.appendChild(removeButton);
+
+
+    row.append(
+      productCell,
+      locationCell,
+      priceCell,
+      qtyCell,
+      subtotalCell,
+      removeCell
+    );
+
+    document.getElementById("cartRows").appendChild(row);
+
+  }
+
+
+  updateTotals();
+
+  document.getElementById("addMessage").textContent =
+    quantity + " " + name +
+    " item(s) added to your cart successfully!";
+
+  document.getElementById("activityTitle").textContent =
+    name + " added to cart";
+
+  document.getElementById("activityDetail").textContent =
+    "Product selected · " + details.location;
+
+  document.getElementById("productQty").value = 1;
+
+}
+
+
+// UPDATE CART TOTALS
+
+function updateTotals() {
+
+  const rows = [
+    ...document.querySelectorAll("#cartRows tr")
+  ];
+
+  let count = 0;
+  let total = 0;
+
+  rows.forEach(row => {
+
+    const qty = Number(
+      row.querySelector(".qty").textContent
+    );
+
+    const price = Number(row.dataset.price);
+
+    count += qty;
+
+    total += qty * price;
+
+    row.querySelector(".subtotal").textContent =
+      "₹" + (qty * price);
+
+  });
+
+
+  document.getElementById("itemCount").textContent = count;
+
+  document.getElementById("cartTotal").textContent =
+    "₹" + total;
+
+  document.getElementById("billTotal").textContent =
+    "₹" + total.toFixed(2);
+
+  document.getElementById("cartLabel").textContent =
+    rows.length + " products added";
+
+  document.getElementById("activityTotal").textContent =
+    "Current bill: ₹" + total.toFixed(2);
+
+}
+
+
+// REMOVE PRODUCT
+
+function removeRow(button) {
+
+  button.closest("tr").remove();
+
+  updateTotals();
+
+  document.getElementById("addMessage").textContent =
+    "Product removed from cart.";
+
+}
+
+
+// CLEAR CART
+
+function clearCart() {
+
+  document.getElementById("cartRows").innerHTML = "";
+
+  updateTotals();
+
+  document.getElementById("addMessage").textContent =
+    "Your cart has been cleared.";
+
+}
+
+
+// CHECKOUT
+
+function checkout() {
+
+  const count = Number(
+    document.getElementById("itemCount").textContent
+  );
+
+  if (count === 0) {
+
+    alert("Your cart is empty. Add products before checkout.");
+    return;
+
+  }
+
+  alert(
+    "Demo checkout: Your cart is ready. Proceed to the store payment counter."
+  );
+
+}
+
+
+// PRODUCT FINDER
+
+function findProduct() {
+
+  const query = document
+    .getElementById("search")
+    .value.trim().toLowerCase();
+
+  const match = Object.keys(products).find(
+    name => name.toLowerCase() === query
+  );
+
+  document.getElementById("finderResult").textContent =
+
+    match
+      ? "📍 " + match +
+        " is available at " + products[match].location + "."
+      : "Product not found in this demo catalogue.";
+
+}
+
+
+// INITIAL CALCULATION
+
+updateTotals();
+
+</script>
+
+</body>
+</html>
